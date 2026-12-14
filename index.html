@@ -94,15 +94,14 @@ footer img{width:220px;max-width:70%;mix-blend-mode:lighten;margin-bottom:18px}
         <li>Beispiel f&uuml;r deine ersten vier Wochen</li>
       </ul>
       <div class="price">0 &euro;</div>
-      <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
-      <form action="https://app.kit.com/forms/9574626/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="9574626" data-uid="d8f9fedde7" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;redirect&quot;,&quot;success_message&quot;:&quot;&quot;,&quot;redirect_url&quot;:&quot;https://trainingbyniki.de/danke.html&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;}},&quot;version&quot;:&quot;5&quot;}" min-width="400 500 600 700 800">
-        <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
-        <div data-element="fields" class="seva-fields formkit-fields">
+            <form id="kitform" action="https://app.kit.com/forms/9574626/subscriptions" method="post" target="kit_target" class="kitform">
+        <div class="formkit-fields">
           <div class="formkit-field"><input class="formkit-input" name="email_address" aria-label="E-Mail-Adresse" placeholder="Deine E-Mail-Adresse" required type="email" autocomplete="email"></div>
-          <button data-element="submit" class="formkit-submit btn" type="submit"><div class="formkit-spinner"><div></div><div></div><div></div></div><span>PDF kostenlos erhalten</span></button>
+          <button id="kitbtn" class="formkit-submit btn" type="submit"><span>PDF kostenlos erhalten</span></button>
         </div>
         <p class="fine">Du bekommst eine Best&auml;tigungs-Mail. Nach deiner Best&auml;tigung kommt das PDF, dazu gelegentlich Tipps von mir. Abmeldung jederzeit m&ouml;glich. <a href="datenschutz.html">Datenschutz</a></p>
       </form>
+      <iframe name="kit_target" id="kit_target" title="" style="display:none" aria-hidden="true"></iframe>
     </article>
     <article class="prod fade">
       <span class="tag paid">Workbook</span>
@@ -140,6 +139,15 @@ footer img{width:220px;max-width:70%;mix-blend-mode:lighten;margin-bottom:18px}
 <script>
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
 document.querySelectorAll('.fade').forEach(function(el){io.observe(el)});
+</script>
+<script>
+(function(){
+  var f=document.getElementById('kitform'),fr=document.getElementById('kit_target'),btn=document.getElementById('kitbtn'),sent=false;
+  if(!f)return;
+  f.addEventListener('submit',function(){sent=true;btn.disabled=true;btn.firstChild.textContent='Wird gesendet …';});
+  fr.addEventListener('load',function(){if(sent){window.location.href='danke.html';}});
+  setTimeout(function(){},0);
+})();
 </script>
 </body>
 </html>
