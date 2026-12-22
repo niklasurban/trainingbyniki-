@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>if(!window.matchMedia||!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js")}</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -245,6 +246,31 @@ footer{background:var(--dark);border-top:1px solid var(--line);padding:48px 5vw}
 @media(max-width:680px){
   .fade-up.d2[style*="grid-template-columns:1fr 1.6fr"]{grid-template-columns:1fr!important}
 }
+
+/* ===== ANIMATIONEN ===== */
+.js .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.18em 0 .08em;margin:-.18em 0 -.08em}
+.js .hero h1 .w>span{display:inline-block;transform:translateY(115%)}
+.js .hero h1.go .w>span{transform:none;transition:transform .8s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--i)*85ms)}
+.tcard{transition:background .2s,transform .3s,border-color .3s,box-shadow .3s,opacity .6s}
+.tcard:hover{transform:translateY(-4px);border-left-color:var(--white);box-shadow:0 16px 34px rgba(0,0,0,.55)}
+.method-track{height:3px;background:var(--line);margin-top:40px;position:relative;overflow:hidden}
+.method-track span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--orange)}
+.method-track+.method-wrap{margin-top:18px}
+.method-item .method-num{transition:color .5s,transform .5s}
+.method-item.lit .method-num{color:var(--orange);transform:translateX(4px)}
+.app-step-ind{position:relative;overflow:hidden;background:#E0E0E0!important}
+.app-step-ind::after{content:'';position:absolute;inset:0;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.app-step-ind.done::after,.app-step-ind.active::after{transform:scaleX(1)}
+.app-step.on{animation:stepR .45s cubic-bezier(.2,.7,.2,1)}
+.app-step.on.back{animation-name:stepL}
+@keyframes stepR{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes stepL{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.btn-cyan-lg,.nav-cta,.btn-cal,.btn-app-next{position:relative;overflow:hidden}
+.btn-cyan-lg::after,.nav-cta::after,.btn-cal::after,.btn-app-next:not(:disabled)::after{content:'';position:absolute;top:0;left:-70%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,72%{left:-70%}100%{left:140%}}
+.arr{display:inline-block;transition:transform .25s}
+a:hover .arr{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -265,13 +291,13 @@ footer{background:var(--dark);border-top:1px solid var(--line);padding:48px 5vw}
   <div class="hero-l">
     <div class="hero-proof fade-up">
       <div class="hero-stars">★★★★★</div>
-      <div class="hero-proof-txt"><b>5.0 · 13 Bewertungen</b> · 200+ Klienten · Hobby bis Profi</div>
+      <div class="hero-proof-txt"><b><span data-cnt>5.0</span> · <span data-cnt>13</span> Bewertungen</b> · <span data-cnt>200+</span> Klienten · Hobby bis Profi</div>
     </div>
     <div class="hero-eyebrow fade-up d1">1:1 Online Coaching · Reha · Performance</div>
-    <h1 class="fade-up d2">Dein Körper kann<br>mehr als du<br><em>gerade glaubst.</em></h1>
+    <h1>Dein Körper kann<br>mehr als du<br><em>gerade glaubst.</em></h1>
     <p class="hero-sub fade-up d3">Persönliches 1:1 Online Coaching für Menschen, die wieder <strong>stark, belastbar und leistungsfähig</strong> werden wollen. Nach einer Verletzung. Nach einer langen Pause. Oder weil du einfach mehr aus dir herausholen willst.</p>
     <div class="hero-cta-wrap fade-up d4">
-      <a href="#apply" class="btn-cyan-lg">Jetzt kostenlos bewerben →</a>
+      <a href="#apply" class="btn-cyan-lg">Jetzt kostenlos bewerben <span class="arr">→</span></a>
       <span class="hero-micro">Beantworte ein paar Fragen – du buchst deinen Call direkt danach.</span>
     </div>
   </div>
@@ -289,15 +315,15 @@ footer{background:var(--dark);border-top:1px solid var(--line);padding:48px 5vw}
   <div class="stats-headline fade-up d1">Von der Reha bis zum <em>Profi-Sport.</em></div>
   <div class="stats-grid">
     <div class="stat-item scale-in d1">
-      <div class="stat-num">−5</div>
+      <div class="stat-num" data-cnt>−5</div>
       <div class="stat-label">Punkte Schmerzskala</div>
     </div>
     <div class="stat-item scale-in d2">
-      <div class="stat-num">+35s</div>
+      <div class="stat-num" data-cnt>+35s</div>
       <div class="stat-label">Planking-Zeit</div>
     </div>
     <div class="stat-item scale-in d3">
-      <div class="stat-num">8+</div>
+      <div class="stat-num" data-cnt>8+</div>
       <div class="stat-label">Wochen bis Ergebnisse</div>
     </div>
   </div>
@@ -308,7 +334,7 @@ footer{background:var(--dark);border-top:1px solid var(--line);padding:48px 5vw}
       <div class="stat-label">MVP Reha-Coaching</div>
     </div>
     <div class="stat-item scale-in d1" style="border-right:none;padding:20px 24px">
-      <div class="stat-num">40+</div>
+      <div class="stat-num" data-cnt>40+</div>
       <div class="stat-label">Reha-Fälle betreut</div>
     </div>
   </div>
@@ -443,6 +469,7 @@ footer{background:var(--dark);border-top:1px solid var(--line);padding:48px 5vw}
   <div class="sec">
     <div class="eyebrow fade-up">Die Methode</div>
     <h2 class="fade-up d1">Vier Phasen.<br><em>Ein klares Ziel.</em></h2>
+    <div class="method-track"><span></span></div>
     <div class="method-wrap">
       <div class="method-item fade-up d1"><div class="method-phase">Phase 01</div><div class="method-num">01</div><h3>Reset</h3><p>Bevor ich dir irgendetwas schreibe, verstehe ich, mit wem ich arbeite. Trainingshistorie, Alltag, Beschwerden, Ernährung, Ziele.</p></div>
       <div class="method-item fade-up d2"><div class="method-phase">Phase 02</div><div class="method-num">02</div><h3>Rebuild</h3><p>Wir bauen deine Basis neu auf. Kraft. Bewegungsqualität. Belastbarkeit. Training das für dein echtes Leben funktioniert.</p></div>
@@ -611,7 +638,7 @@ footer{background:var(--dark);border-top:1px solid var(--line);padding:48px 5vw}
       <span class="app-done-icon">✓</span>
       <h3>Bewerbung eingegangen.</h3>
       <p>Ich schaue mir deine Antworten persönlich an. Buch dir jetzt direkt deinen kostenlosen Call.</p>
-      <a href="https://calendly.com/niklas-urban/30min" target="_blank" class="btn-cal">Jetzt Termin buchen →</a>
+      <a href="https://calendly.com/niklas-urban/30min" target="_blank" class="btn-cal">Jetzt Termin buchen <span class="arr">→</span></a>
     </div>
   </div>
 </div>
@@ -621,7 +648,7 @@ footer{background:var(--dark);border-top:1px solid var(--line);padding:48px 5vw}
   <div class="final-scarcity fade-up">Begrenzte Plätze pro Monat.</div>
   <h2 class="fade-up d1">Bereit, deinen Körper<br><em>wieder aufzubauen?</em></h2>
   <p class="fade-up d2">30 Minuten. Kostenlos. Kein Verkaufsgespräch. Ich sage dir direkt, ob und wie ich dir helfen kann.</p>
-  <a href="#apply" class="btn-cyan-lg fade-up d3">Jetzt bewerben →</a>
+  <a href="#apply" class="btn-cyan-lg fade-up d3">Jetzt bewerben <span class="arr">→</span></a>
   <span class="final-micro fade-up d4">Per Video oder Telefon · Keine Verpflichtung</span>
 </section>
 
@@ -683,6 +710,62 @@ footer{background:var(--dark);border-top:1px solid var(--line);padding:48px 5vw}
 })();
 </script>
 <script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return;
+  /* Headline wortweise */
+  var h=document.querySelector('.hero h1');
+  if(h){
+    var idx=0;
+    (function wrap(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(c){
+        if(c.nodeType===3){
+          var parts=c.textContent.split(/(\s+)/),frag=document.createDocumentFragment();
+          parts.forEach(function(t){
+            if(!t)return;
+            if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(' '));return}
+            var w=document.createElement('span');w.className='w';
+            var i=document.createElement('span');i.textContent=t;i.style.setProperty('--i',idx++);
+            w.appendChild(i);frag.appendChild(w);
+          });
+          node.replaceChild(frag,c);
+        }else if(c.nodeType===1&&c.tagName!=='BR'){wrap(c)}
+      });
+    })(h);
+    var go=function(){requestAnimationFrame(function(){h.classList.add('go')})};
+    (document.fonts&&document.fonts.ready)?document.fonts.ready.then(go):go();
+    setTimeout(go,1200);
+  }
+  /* Zahlen hochzaehlen */
+  function parse(el){var m=el.textContent.trim().match(/^([^\d]*)(\d+(?:[.,]\d+)?)(.*)$/);if(!m)return null;var dec=(m[2].split(/[.,]/)[1]||'').length;return{pre:m[1],num:parseFloat(m[2].replace(',','.')),dec:dec,suf:m[3],sep:m[2].indexOf(',')>-1?',':'.'}}
+  function fmt(d,v){var t=v.toFixed(d.dec);if(d.sep===',')t=t.replace('.',',');return d.pre+t+d.suf}
+  var els=document.querySelectorAll('[data-cnt]'),data=[];
+  els.forEach(function(el){var d=parse(el);if(d){data.push([el,d]);el.textContent=fmt(d,0)}});
+  function run(el,d){
+    var t0=null,dur=1500;
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=fmt(d,d.num*e);if(p<1)requestAnimationFrame(step);else el.textContent=fmt(d,d.num)}
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var x=data.filter(function(a){return a[0]===e.target})[0];if(x)run(x[0],x[1]);io.unobserve(e.target)}})},{threshold:.5});
+    data.forEach(function(a){io.observe(a[0])});
+  }else{data.forEach(function(a){a[0].textContent=fmt(a[1],a[1].num)})}
+  /* Methode: Zeitlinie */
+  var wrap=document.querySelector('.method-wrap'),track=document.querySelector('.method-track span'),items=document.querySelectorAll('.method-item');
+  if(wrap&&track){
+    var ticking=false;
+    function upd(){
+      ticking=false;var vh=window.innerHeight,r=wrap.getBoundingClientRect();
+      var p=Math.max(0,Math.min(1,(vh*0.8-r.top)/(r.height+vh*0.1)));
+      track.style.width=(p*100)+'%';
+      items.forEach(function(it){it.classList.toggle('lit',it.getBoundingClientRect().top<vh*0.72)});
+    }
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+    window.addEventListener('resize',upd);upd();
+  }
+})();
+</script>
+<script>
 // ── FORM LOGIC ──
 const aAns = {};
 
@@ -715,9 +798,11 @@ initOpts('ao4', 'aktiv', 'an3');
 initOpts('ao5', 'equipment', 'an3');
 
 function aGo(n) {
-  document.querySelectorAll('.app-step').forEach(s => s.classList.remove('on'));
+  const prev = document.querySelector('.app-step.on');
+  const prevN = prev ? parseInt(prev.id.replace('as',''),10) : 1;
+  document.querySelectorAll('.app-step').forEach(s => s.classList.remove('on','back'));
   const s = document.getElementById('as' + n);
-  if (s) s.classList.add('on');
+  if (s) { s.classList.add('on'); if (n < prevN) s.classList.add('back'); }
   for (let i = 1; i <= 4; i++) {
     const ind = document.getElementById('ind' + i);
     if (!ind) continue;
